@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "2"
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
 
@@ -30,7 +30,18 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSMicrophoneUsageDescription: A Orbe usa o microfone para você falar com ela por voz.
-        NSSpeechRecognitionUsageDescription: A Orbe transforma sua fala em texto para entender o que você pediu.
+        NSSpeechRecognitionUsageDescription: A Orbe transforma sua fala em texto no modo de reserva.
+        NSCameraUsageDescription: A Orbe usa a câmera quando você pede para ela olhar alguma coisa.
+        NSPhotoLibraryUsageDescription: A Orbe acessa a foto ou o print que você escolher mostrar para ela.
+        UIBackgroundModes:
+          - audio
+        LSApplicationQueriesSchemes:
+          - whatsapp
+          - spotify
+          - youtube
+          - uber
+          - taxis99
+          - instagram
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.eduardo.Orbe

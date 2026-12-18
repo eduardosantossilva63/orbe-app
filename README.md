@@ -1,64 +1,50 @@
-# Orbe — app iPhone (corpo)
+# Orbe v2 — app iPhone
 
-App SwiftUI da Orbe, a IA pessoal do Eduardo: conversa por texto e voz
-em pt-BR, histórico salvo no aparelho e resposta falada. O cérebro
-(persona, memória e modelo Gemini) roda no backend, fora do iPhone —
-por isso o aparelho portátil futuro reaproveita tudo.
+A Orbe é a IA pessoal do Eduardo. A v2 traz para o iPhone a experiência do
+Jarvis de Windows em português (projeto aberto de Mateus Miranda,
+github.com/mateusmirandaia/jarvis, licença MIT — inspiração de
+funcionalidades; código próprio, adaptado ao iOS), mantendo o nome Orbe.
 
-## Estrutura
+## O que ela faz
 
-- `project.yml` — descrição do projeto; o XcodeGen gera o `.xcodeproj`
-- `Orbe/` — código do app (chat, voz, configurações, ícone)
+- **Conversa por voz em tempo real** (Gemini Live): fala, ela responde
+  falando, dá para interromper por cima (barge-in), com transcrição ao vivo
+  e reconexão automática retomando a conversa.
+- **6 visuais animados** que pulsam ouvindo/pensando/falando: Orbe clássico,
+  Reator HUD, Cérebro neural, Galáxia, Ondas de voz e Aurora.
+- **8 vozes** do Gemini Live para escolher, com prévia.
+- **Ferramentas com permissões** (tudo desligado por padrão, igual ao
+  Jarvis): lembretes e timers com notificação, anotações, abrir sites e
+  pesquisar, ler/resumir páginas e PDFs, abrir outros apps, e-mail pronto
+  (nunca envia sozinha), criar arquivo de texto, olhar foto/print que o
+  Eduardo mostrar, ler documento escolhido, guardar fatos na memória.
+- **Configuração guiada em 6 passos** na primeira abertura e engrenagem
+  completa depois.
+- **Modo texto** com voz nativa do iPhone como reserva, histórico salvo.
+
+## Arquitetura
+
+- `Orbe/` — SwiftUI: `ContentView` (telas), `LiveSession` (motor Gemini
+  Live: WebSocket, mic PCM16 16 kHz, playback 24 kHz, barge-in,
+  reconexão), `OrbVisuals`, `Tools` (ferramentas/permissões),
+  `BrainClient`, `SettingsViews`, `Voices`, `UIKitBridges`,
+  `SpeechRecognizer` (reserva).
+- Cérebro: Cloudflare Worker (pasta `backend-cloudflare` do projeto).
+  A chave do Gemini fica só no Worker; ele cunha um token efêmero com o
+  setup travado e o app conecta direto ao Google. Nenhum segredo no app
+  nem neste repositório.
+- `project.yml` — XcodeGen; bundle `com.eduardo.Orbe` (atualiza por cima
+  da v1 preservando configurações e histórico).
 - `.github/workflows/build-ipa.yml` — compila num Mac da nuvem do GitHub
+  e entrega `Orbe.ipa` sem assinatura para o AltStore assinar.
 
-## O que o app faz hoje
+## Limites do iOS (honestos)
 
-- Aperta o microfone, fala, a Orbe entende e responde falando
-- Chat por texto com histórico guardado no iPhone
-- Configurações: endereço do servidor, token, voz liga/desliga,
-  testar conexão e apagar conversa
-- Permissões de microfone e reconhecimento de fala já declaradas
-
-## Antes de usar: o cérebro precisa estar online
-
-O app conversa com o backend pelo endereço configurado na engrenagem.
-Sem um servidor acessível pela internet (HTTPS) e o token certo, ela
-responde que não conseguiu falar com o cérebro. Rodar o backend só no
-computador de casa não alcança o iPhone fora do Wi-Fi.
-
-## Caminho A — você tem um Mac
-
-1. Instale o XcodeGen: `brew install xcodegen`
-2. Nesta pasta: `xcodegen generate` e abra `Orbe.xcodeproj`
-3. Em **Signing & Capabilities**, escolha seu Apple ID (Personal Team).
-4. Conecte o iPhone, selecione-o como destino e rode (⌘R).
-5. Abra a engrenagem no app e preencha o endereço do servidor e o token.
-
-Conta gratuita funciona, mas o app expira em 7 dias e precisa rodar de
-novo pelo Xcode. No máximo 3 apps desse tipo por aparelho.
-
-## Caminho B — sem Mac (GitHub compila, iPhone assina)
-
-1. Crie um repositório no GitHub e suba esta pasta (público compila de
-   graça; privado consome minutos pagos de Mac).
-2. Aba **Actions** → **Compilar IPA** → **Run workflow**. Baixe o
-   artefato `Orbe-ipa` e descompacte o `.ipa`.
-3. Instale o **SideStore** ou **AltStore** no iPhone (a instalação
-   inicial pede um computador Windows ou Mac uma única vez, via cabo).
-4. Abra o `.ipa` no SideStore/AltStore e assine com seu Apple ID.
-   Ative o **Modo Desenvolvedor** em Ajustes → Privacidade e Segurança,
-   se o iOS pedir.
-5. Abra a Orbe, autorize microfone e fala, e configure o servidor.
-
-Com conta gratuita a assinatura vale 7 dias; o SideStore/AltStore
-renova sozinho se estiver configurado. Nunca digite seu Apple ID num
-Mac alugado na nuvem — a assinatura acontece só no seu iPhone.
-
-## Limites honestos
-
-- Este projeto ainda não foi compilado num Mac de verdade nem testado
-  num iPhone real. A primeira compilação pode revelar ajustes.
-- A voz é a nativa do iOS: grátis e rápida, mas um pouco robótica.
-  Voz mais natural entra depois, trocando só a peça que fala.
-- Ela não fica ouvindo em segundo plano: precisa abrir o app e apertar
-  o microfone. O aparelho portátil resolve isso com botão físico.
+- Não fecha nem controla outros apps; não lê a tela de outros apps (só
+  print compartilhado); não envia e-mail sozinha; não muda o volume do
+  sistema. Abrir apps depende de URL scheme público.
+- Só ouve durante a conversa aberta pelo Eduardo. Sem escuta escondida.
+- Assinatura gratuita: 7 dias, máx. 3 apps sideloaded.
+- Plano gratuito do Gemini: cota diária de sessões ao vivo e o conteúdo
+  pode ser usado pelo Google para melhorar os produtos — nada de senhas
+  ou dados sensíveis na conversa.
