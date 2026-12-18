@@ -962,7 +962,7 @@ public final class LiveSession: ObservableObject {
 
     /// Timeout de 20 s por ferramenta: o modelo não fica esperando para sempre.
     private nonisolated static func executarFerramenta(
-        handler: @Sendable (String, [String: LiveJSONValue]) async throws -> LiveJSONValue,
+        handler: @escaping @Sendable (String, [String: LiveJSONValue]) async throws -> LiveJSONValue,
         nome: String,
         args: [String: LiveJSONValue]
     ) async throws -> LiveJSONValue {
