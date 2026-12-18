@@ -23,6 +23,7 @@ jobs:
 
       - name: Compilar (Release, sem assinatura)
         run: |
+          set -o pipefail
           xcodebuild clean build \
             -project Orbe.xcodeproj \
             -scheme Orbe \
@@ -32,7 +33,13 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log || {
+              echo "=== ERROS DE COMPILACAO ==="
+              grep -E "error:" build.log | head -40 | while IFS= read -r linha; do
+                echo "::error::$linha"
+              done
+              exit 65
+            }
 
       - name: Empacotar o .ipa
         run: |
