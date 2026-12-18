@@ -116,10 +116,17 @@ final class ChatViewModel: ObservableObject {
 
     private func speak(_ text: String) {
         stopSpeaking()
+        // Fala mesmo com o iPhone no silencioso.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "pt-BR")
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate
         synthesizer.speak(utterance)
+    }
+
+    func testVoice() {
+        speak("Oi, Eduardo. Sou a Orbe, e agora você está ouvindo minha voz.")
     }
 
     func stopSpeaking() {
@@ -279,6 +286,9 @@ struct ContentView: View {
                 }
                 Section("Voz") {
                     Toggle("Responder falando", isOn: $vm.speakReplies)
+                    Button("Testar voz") {
+                        vm.testVoice()
+                    }
                 }
                 Section {
                     Button("Apagar conversa", role: .destructive) {
