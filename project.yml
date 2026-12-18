@@ -1,0 +1,47 @@
+name: Orbe
+options:
+  bundleIdPrefix: com.eduardo
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: pt-BR
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  Orbe:
+    type: application
+    platform: iOS
+    sources:
+      - Orbe
+    info:
+      path: Orbe/Info.plist
+      properties:
+        CFBundleDisplayName: Orbe
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSMicrophoneUsageDescription: A Orbe usa o microfone para você falar com ela por voz.
+        NSSpeechRecognitionUsageDescription: A Orbe transforma sua fala em texto para entender o que você pediu.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eduardo.Orbe
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+schemes:
+  Orbe:
+    build:
+      targets:
+        Orbe: all
+    run:
+      config: Debug
+    archive:
+      config: Release
