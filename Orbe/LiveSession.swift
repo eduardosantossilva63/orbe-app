@@ -420,6 +420,8 @@ public final class LiveSession: ObservableObject {
         do {
             token = try await config.tokenProvider(handleRetomada)
         } catch {
+            ultimoErroToken = (error as? LocalizedError)?.errorDescription
+                ?? error.localizedDescription
             await tratarFalhaDeConexao(id: id, codigoFechamento: nil, fase: .token)
             return
         }
@@ -455,6 +457,8 @@ public final class LiveSession: ObservableObject {
         }
         filaEnvio?.yield(.outro(setup))
     }
+
+    private var ultimoErroToken: String?
 
     private enum FaseFalha {
         case token, conexao
@@ -507,6 +511,9 @@ public final class LiveSession: ObservableObject {
     private func mensagemDeErro(codigoFechamento: Int?, fase: FaseFalha) -> String {
         switch (fase, codigoFechamento) {
         case (.token, _):
+            if let ultimoErroToken, !ultimoErroToken.isEmpty {
+                return ultimoErroToken
+            }
             return "Não consegui falar com o cérebro da Orbe. Confira a internet e o endereço/token nas configurações."
         case (_, 1007):
             return "O servidor recusou a configuração da conversa. Tente de novo em instantes."

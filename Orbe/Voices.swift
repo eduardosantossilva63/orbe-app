@@ -9,26 +9,30 @@ struct OrbeVoice: Identifiable, Equatable {
     var nomeGoogle: String
     var apelido: String
     var descricao: String
+    // Tom aproximado só para a prévia com a voz do iPhone diferenciar
+    // uma voz da outra; na conversa ao vivo quem fala é a voz do Google.
+    var tomAgudo: Float = 1.0
+    var velocidade: Float = 0.5
 }
 
 enum OrbeVoices {
     static let todas: [OrbeVoice] = [
         OrbeVoice(nomeGoogle: "Aoede", apelido: "Orbe (padrão)",
-                  descricao: "Feminina, leve e natural"),
+                  descricao: "Feminina, leve e natural", tomAgudo: 1.05, velocidade: 0.50),
         OrbeVoice(nomeGoogle: "Kore", apelido: "Clara",
-                  descricao: "Feminina, firme e clara"),
+                  descricao: "Feminina, firme e clara", tomAgudo: 0.92, velocidade: 0.50),
         OrbeVoice(nomeGoogle: "Leda", apelido: "Jovem",
-                  descricao: "Feminina, jovem e animada"),
+                  descricao: "Feminina, jovem e animada", tomAgudo: 1.25, velocidade: 0.54),
         OrbeVoice(nomeGoogle: "Callirrhoe", apelido: "Suave",
-                  descricao: "Feminina, suave e calma"),
+                  descricao: "Feminina, suave e calma", tomAgudo: 1.00, velocidade: 0.44),
         OrbeVoice(nomeGoogle: "Despina", apelido: "Doce",
-                  descricao: "Feminina, doce e acolhedora"),
+                  descricao: "Feminina, doce e acolhedora", tomAgudo: 1.15, velocidade: 0.46),
         OrbeVoice(nomeGoogle: "Erinome", apelido: "Direta",
-                  descricao: "Feminina, direta e objetiva"),
+                  descricao: "Feminina, direta e objetiva", tomAgudo: 0.98, velocidade: 0.53),
         OrbeVoice(nomeGoogle: "Achernar", apelido: "Madura",
-                  descricao: "Feminina, madura e segura"),
+                  descricao: "Feminina, madura e segura", tomAgudo: 0.85, velocidade: 0.46),
         OrbeVoice(nomeGoogle: "Sulafat", apelido: "Calorosa",
-                  descricao: "Feminina, calorosa e próxima"),
+                  descricao: "Feminina, calorosa e próxima", tomAgudo: 1.08, velocidade: 0.47),
     ]
 
     static let padrao = "Aoede"

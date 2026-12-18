@@ -89,13 +89,14 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func speak(_ text: String) {
+    func speak(_ text: String, tomAgudo: Float = 1.0, velocidade: Float = 0.5) {
         stopSpeaking()
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "pt-BR")
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate
+        utterance.rate = velocidade
+        utterance.pitchMultiplier = tomAgudo
         synthesizer.speak(utterance)
     }
 
@@ -104,7 +105,8 @@ final class AppModel: ObservableObject {
     }
 
     func previewVoice(_ voz: OrbeVoice) {
-        speak("Oi, sou a Orbe. Na conversa ao vivo, minha voz é a \(voz.apelido.lowercased()): \(voz.descricao.lowercased()).")
+        speak("Oi, sou a Orbe. Na conversa ao vivo, minha voz é a \(voz.apelido.lowercased()): \(voz.descricao.lowercased()).",
+              tomAgudo: voz.tomAgudo, velocidade: voz.velocidade)
     }
 
     func stopSpeaking() {
